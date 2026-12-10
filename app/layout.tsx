@@ -24,6 +24,10 @@ export const metadata: Metadata = {
   },
   description:
     "Maurya Refrigeration, Kajheri Sector 52 Chandigarh. All kinds of spare parts for washing machines, microwaves, refrigerators and air conditioners. 25+ years of experience.",
+  other: {
+    "business-profile-verification":
+      "6n9zlSFOtvWJsD6n24dh9E0MjKM7Up2cr3-LuzQvD34",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
