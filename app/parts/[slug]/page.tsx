@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { EnquiryForm } from "@/components/enquiry-form";
+import { RepairReferral } from "@/components/repair-referral";
 import { appliances, getAppliance } from "@/lib/parts";
 import { partEnquiryMessage, whatsappHref } from "@/lib/shop";
 
@@ -24,12 +26,21 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${appliance.label} Spare Parts in Chandigarh`,
-    description: `${appliance.description} Maurya Refrigeration, Kajheri, Sector 52, Chandigarh.`,
+    title:
+      appliance.seoTitle ?? `${appliance.label} Spare Parts in Chandigarh`,
+    description: `${appliance.description} Maurya Refrigeration, Shop No. 3, Plot No. 596, Kajheri, Sector 52, Chandigarh.`,
   };
 }
 
-export default async function CategoryPage({ params }: CategoryPageProps) {
+export default function CategoryPage({ params }: CategoryPageProps) {
+  return (
+    <Suspense fallback={<CategoryFallback />}>
+      <CategoryContent params={params} />
+    </Suspense>
+  );
+}
+
+async function CategoryContent({ params }: CategoryPageProps) {
   const { slug } = await params;
   const appliance = getAppliance(slug);
 
@@ -61,11 +72,24 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             </ol>
           </nav>
           <h1 className="mt-4 max-w-3xl font-display text-3xl font-bold md:text-5xl">
-            {appliance.label} spare parts
+            {appliance.headline ?? `${appliance.label} spare parts`}
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-slate-600">
             {appliance.description}
           </p>
+          <h2 className="mt-8 text-sm font-semibold text-slate-500">
+            {appliance.label} brands
+          </h2>
+          <ul className="mt-3 flex max-w-2xl flex-wrap gap-2">
+            {appliance.brands.map((brand) => (
+              <li
+                key={brand}
+                className="rounded-full border border-slate-200 bg-white px-3 py-1 text-sm font-medium"
+              >
+                {brand}
+              </li>
+            ))}
+          </ul>
           <a
             href="#enquiry"
             className="mt-6 inline-flex rounded-lg bg-emerald-600 px-5 py-3 font-semibold text-white hover:bg-emerald-700"
@@ -110,7 +134,9 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           <EnquiryForm
             applianceLabel={appliance.label}
             parts={appliance.parts}
+            brands={appliance.brands}
           />
+          {appliance.slug === "washing-machine" && <RepairReferral />}
         </div>
       </section>
 
@@ -131,6 +157,24 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           ))}
         </ul>
       </section>
+    </main>
+  );
+}
+
+function CategoryFallback() {
+  return (
+    <main aria-busy="true" className="mx-auto max-w-6xl px-4 py-12 md:py-16">
+      <div className="h-4 w-48 animate-pulse rounded bg-slate-200" />
+      <div className="mt-6 h-12 w-full max-w-xl animate-pulse rounded bg-slate-200" />
+      <div className="mt-4 h-24 max-w-2xl animate-pulse rounded bg-slate-200" />
+      <div className="mt-10 grid gap-4 sm:grid-cols-2">
+        {Array.from({ length: 4 }, (_, index) => (
+          <div
+            key={index}
+            className="h-36 animate-pulse rounded-2xl bg-slate-200"
+          />
+        ))}
+      </div>
     </main>
   );
 }

@@ -9,7 +9,7 @@ export function SiteFooter() {
           <Link href="/parts" className="hover:text-ink">
             Spare Parts
           </Link>
-          <span>Washing Machine, Microwave, Refrigerator &amp; AC</span>
+          <span>AC, fridge and washing machine spare parts · Kajheri, Sector 52</span>
         </span>
       </div>
     </footer>

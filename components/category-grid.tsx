@@ -17,7 +17,10 @@ export function CategoryGrid() {
             </span>
           </div>
           <p className="mt-2 text-sm text-slate-600">{appliance.summary}</p>
-          <p className="mt-4 text-sm text-slate-500">
+          <p className="mt-3 text-sm text-slate-500">
+            {appliance.brands.join(" · ")}
+          </p>
+          <p className="mt-2 text-sm text-slate-500">
             {appliance.parts
               .slice(0, 4)
               .map((part) => part.name)

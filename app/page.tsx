@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CategoryGrid } from "@/components/category-grid";
 import { OpenStatus } from "@/components/open-status";
+import { RepairReferral } from "@/components/repair-referral";
 import { generalEnquiryMessage, shop, whatsappHref } from "@/lib/shop";
 
 export default function Home() {
@@ -16,10 +17,15 @@ export default function Home() {
               <h1 className="mt-4 text-balance font-display text-4xl font-bold leading-tight md:text-5xl">
                 All kinds of appliance spare parts, under one roof.
               </h1>
-              <p className="mt-4 max-w-md text-pretty text-lg text-slate-600">
-                Maurya Refrigeration supplies quality spare parts for washing
-                machines, microwaves, refrigerators and air conditioners to
-                technicians and households across Chandigarh.
+              <p className="mt-4 max-w-xl text-pretty text-lg text-slate-600">
+                Maurya Refrigeration is a trusted spare parts shop in Kajheri,
+                Sector 52, Chandigarh, supplying quality components for washing
+                machines, microwaves, refrigerators, and air conditioners to
+                both technicians and households. Whether you need a washing
+                machine gearbox, PCB, fridge compressor, or AC outdoor
+                board—including Haier and single-door fridge parts—we&apos;ve
+                got you covered across Chandigarh, Mohali, Panchkula, and
+                Zirakpur.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <a
@@ -180,6 +186,40 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="border-t border-slate-200 bg-white">
+          <div className="mx-auto max-w-6xl px-4 py-16 md:py-20">
+            <p className="text-sm font-semibold text-ice">For technicians</p>
+            <h2 className="mt-1 max-w-3xl font-display text-3xl font-bold md:text-4xl">
+              AC spare parts shop in Chandigarh
+            </h2>
+            <p className="mt-4 max-w-3xl text-slate-600">
+              Refrigeration spare parts in Sector 52, Kajheri. A spare parts
+              supplier for technicians around Sector 42, Sector 43 and ISBT
+              Chandigarh, and across Mohali, Panchkula and Zirakpur. Wholesale
+              AC spare parts for technicians.
+            </p>
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+              {[
+                "Split AC PCB board, capacitor, contactor and relay",
+                "Window and split AC repair parts in Kajheri",
+                "Refrigerator compressor, R134a, R600a, R32 and R410A gas",
+                "Copper pipe, insulation tape and flare nut",
+                "Washing machine motor, drain pump and timer",
+                "Parts for PCB repair and IFB repair",
+                "Deep freezer, water cooler and geyser spare parts",
+                "AC and fridge spare parts in Kajheri, Sector 52",
+              ].map((item) => (
+                <li
+                  key={item}
+                  className="rounded-2xl border border-slate-200 px-4 py-3 text-sm font-medium"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         <section id="contact" className="scroll-mt-24 bg-frost">
           <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 md:grid-cols-2">
             <div>
@@ -206,7 +246,7 @@ export default function Home() {
                   WhatsApp Us
                 </a>
                 <a
-                  href="https://www.google.com/maps/search/?api=1&query=Maurya+Refrigeration+Kajheri+Sector+52+Chandigarh"
+                  href={shop.mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="rounded-lg border border-slate-300 bg-white px-5 py-3 font-semibold hover:border-ink"
@@ -214,6 +254,7 @@ export default function Home() {
                   Get Directions
                 </a>
               </div>
+              <RepairReferral />
             </div>
             <dl className="grid gap-5 rounded-2xl bg-white p-6 shadow-sm md:p-8">
               <div>
@@ -221,9 +262,9 @@ export default function Home() {
                   Address
                 </dt>
                 <dd className="mt-1 font-medium">
-                  Shop No. 3, Plot No. 596, Village Kajheri,
+                  {shop.streetAddress},
                   <br />
-                  Sector 52, Chandigarh 160036
+                  {shop.locality} {shop.postalCode}
                 </dd>
               </div>
               <div>
@@ -252,10 +293,10 @@ export default function Home() {
                 </dt>
                 <dd className="mt-1 break-all font-medium">
                   <a
-                    href="mailto:ramrajmaurya033@gmail.com"
+                    href={`mailto:${shop.email}`}
                     className="hover:text-ice"
                   >
-                    ramrajmaurya033@gmail.com
+                    {shop.email}
                   </a>
                 </dd>
               </div>

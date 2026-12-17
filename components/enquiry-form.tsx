@@ -9,9 +9,11 @@ const otherPart = "other";
 export function EnquiryForm({
   applianceLabel,
   parts,
+  brands,
 }: {
   applianceLabel: string;
   parts: Part[];
+  brands: string[];
 }) {
   const [part, setPart] = useState("");
   const [customPart, setCustomPart] = useState("");
@@ -52,8 +54,8 @@ export function EnquiryForm({
     >
       <h2 className="font-display text-xl font-bold">Send details on WhatsApp</h2>
       <p className="mt-2 text-sm text-slate-600">
-        Brand and model help us confirm the exact {applianceLabel.toLowerCase()}{" "}
-        part. Nothing is stored on the site.
+        Brand helps us confirm the exact {applianceLabel.toLowerCase()} part.
+        Model number is optional. Nothing is stored on the site.
       </p>
       <div className="mt-5 grid gap-4">
         <label className="grid gap-1 text-sm font-medium">
@@ -104,16 +106,15 @@ export function EnquiryForm({
             name="brand"
             required
             className="rounded-lg border border-slate-300 px-3 py-2 font-normal"
-            placeholder="LG, Samsung, Whirlpool…"
+            placeholder={`${brands.slice(0, 3).join(", ")}…`}
           />
         </label>
         <label className="grid gap-1 text-sm font-medium">
           Model number
           <input
             name="model"
-            required
             className="rounded-lg border border-slate-300 px-3 py-2 font-normal"
-            placeholder="From the sticker or manual"
+            placeholder="Optional"
           />
         </label>
       </div>
