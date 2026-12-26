@@ -40,7 +40,10 @@ export function ChatWidget() {
       return;
     }
 
-    inputRef.current?.focus();
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (canHover) {
+      inputRef.current?.focus();
+    }
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
@@ -194,7 +197,7 @@ export function ChatWidget() {
                   onChange={(event) => setDraft(event.target.value.slice(0, 300))}
                   maxLength={300}
                   placeholder="Ask about a part or the shop"
-                  className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-base"
                   disabled={pending}
                 />
                 <button
