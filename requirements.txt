@@ -1,2 +1,3 @@
-# Standard library only. Do not add FastAPI, Flask, or Django here.
+# Keep this file free of FastAPI, Flask, and Django.
 # A Python web-framework preset would take over this Next.js site on Vercel.
+openai==2.48.0

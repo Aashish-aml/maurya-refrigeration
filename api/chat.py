@@ -3,11 +3,11 @@ from __future__ import annotations
 import json
 import os
 import time
-import urllib.error
-import urllib.request
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from typing import Any
+
+from openai import APIConnectionError, APIStatusError, APITimeoutError, OpenAI
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTEXT_PATH = Path(__file__).resolve().parent / "shop_context.json"
@@ -152,40 +152,33 @@ def call_llm(messages: list[dict[str, str]]) -> str:
 
     base_url = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
     model = os.environ.get("OPENAI_MODEL", "gpt-4o-mini").strip() or "gpt-4o-mini"
-    body = json.dumps(
-        {
-            "model": model,
-            "temperature": 0.3,
-            "max_tokens": 200,
-            "messages": [{"role": "system", "content": system_prompt()}, *messages],
-        }
-    ).encode("utf-8")
-
-    request = urllib.request.Request(
-        f"{base_url}/chat/completions",
-        data=body,
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-        },
-        method="POST",
+    client = OpenAI(
+        api_key=api_key,
+        base_url=base_url,
+        timeout=LLM_TIMEOUT_SECONDS,
     )
 
     try:
-        with urllib.request.urlopen(request, timeout=LLM_TIMEOUT_SECONDS) as response:
-            data = json.loads(response.read().decode("utf-8"))
-    except urllib.error.HTTPError as error:
-        detail = error.read().decode("utf-8", errors="replace")
-        print(f"LLM HTTP {error.code}: {detail}", flush=True)
+        response = client.chat.completions.create(
+            model=model,
+            temperature=0.3,
+            max_tokens=200,
+            messages=[{"role": "system", "content": system_prompt()}, *messages],
+        )
+    except APIStatusError as error:
+        print(f"LLM HTTP {error.status_code}: {error.message}", flush=True)
         raise RuntimeError("llm_failed") from error
-    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as error:
+    except (APITimeoutError, APIConnectionError) as error:
+        print(f"LLM request failed: {error}", flush=True)
+        raise RuntimeError("llm_failed") from error
+    except Exception as error:
         print(f"LLM request failed: {error}", flush=True)
         raise RuntimeError("llm_failed") from error
 
     try:
-        reply = data["choices"][0]["message"]["content"]
-    except (KeyError, IndexError, TypeError) as error:
-        print(f"Unexpected LLM response: {data}", flush=True)
+        reply = response.choices[0].message.content
+    except (AttributeError, IndexError, TypeError) as error:
+        print(f"Unexpected LLM response: {response}", flush=True)
         raise RuntimeError("llm_failed") from error
 
     if not isinstance(reply, str) or not reply.strip():
