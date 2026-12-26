@@ -1,0 +1,2 @@
+# Standard library only. Do not add FastAPI, Flask, or Django here.
+# A Python web-framework preset would take over this Next.js site on Vercel.

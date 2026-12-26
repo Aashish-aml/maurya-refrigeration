@@ -44,7 +44,7 @@ export default function Home() {
               <dl className="mt-10 grid max-w-md grid-cols-3 gap-4">
                 <div>
                   <dt className="text-xs text-slate-500">Experience</dt>
-                  <dd className="font-display text-2xl font-bold">25+ yrs</dd>
+                  <dd className="font-display text-2xl font-bold">30+ yrs</dd>
                 </div>
                 <div>
                   <dt className="text-xs text-slate-500">Appliances</dt>
@@ -104,7 +104,7 @@ export default function Home() {
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-[auto_1fr] md:py-20">
             <div className="flex flex-col items-start">
               <span className="font-display text-7xl font-bold leading-none text-amber md:text-8xl">
-                25+
+                30+
               </span>
               <span className="mt-2 text-sm uppercase tracking-wide text-frost/80">
                 years in the trade
@@ -113,11 +113,11 @@ export default function Home() {
             <div>
               <p className="text-sm font-semibold text-amber">Meet the owner</p>
               <h2 className="mt-1 font-display text-3xl font-bold md:text-4xl">
-                Ram Raj Maurya
+                Ramraj Maurya
               </h2>
               <p className="mt-4 max-w-2xl text-pretty text-frost/90">
-                With over 25 years of hands-on experience in appliance parts,
-                Ram Raj Maurya knows exactly which part your machine needs. Tell
+                With over 30 years of hands-on experience in appliance parts,
+                Ramraj Maurya knows exactly which part your machine needs. Tell
                 him the problem, and he&apos;ll point you to the right part —
                 honestly and at a fair price.
               </p>

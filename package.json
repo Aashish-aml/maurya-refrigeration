@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:chat": "python3 scripts/chat_dev_server.py",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

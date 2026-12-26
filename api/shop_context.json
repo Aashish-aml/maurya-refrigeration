@@ -1,0 +1,116 @@
+{
+  "name": "Maurya Refrigeration",
+  "owner": "Ramraj Maurya",
+  "experience": "30+ years in appliance spare parts",
+  "url": "https://www.mauryarefrigeration.shop",
+  "phone": "+91 99886 92928",
+  "whatsapp": "+91 99886 92928",
+  "email": "ramrajmaurya033@gmail.com",
+  "address": "Shop No. 3, Plot No. 596, Village Kajheri, Sector 52, Chandigarh 160036",
+  "mapUrl": "https://www.google.com/maps/search/?api=1&query=Maurya+Refrigeration+Kajheri+Sector+52+Chandigarh",
+  "hours": {
+    "mondayToSaturday": "10:00 AM – 8:00 PM",
+    "sunday": "10:00 AM – 2:00 PM"
+  },
+  "areasServed": [
+    "Chandigarh",
+    "Kajheri",
+    "Sector 52",
+    "Sector 42",
+    "Sector 43",
+    "ISBT Chandigarh",
+    "Mohali",
+    "Panchkula",
+    "Zirakpur"
+  ],
+  "notes": [
+    "The shop sells spare parts. It does not quote live stock or prices in chat.",
+    "The website chat has no model-level stock data. Do not ask for a model number in chat. Customers should share appliance brand and model number on WhatsApp or by phone so the shop can confirm the right part, price, and availability.",
+    "Genuine and compatible parts are available. Technicians get fair prices.",
+    "The shop can connect customers with an independent technician for IFB washing machine repair or appliance PCB repair. The technician confirms availability and pricing directly.",
+    "Deep freezer, water cooler, and geyser spare parts are available on request.",
+    "Wholesale AC spare parts are available for technicians."
+  ],
+  "appliances": [
+    {
+      "label": "Washing Machine",
+      "summary": "Motor, drain pump, timer, gearbox and PCB, including parts for IFB repair. Semi-automatic and fully automatic.",
+      "brands": ["LG", "Samsung", "IFB", "Whirlpool", "Bosch", "Godrej", "Haier", "Panasonic"],
+      "parts": [
+        "Gearbox (semi-automatic)",
+        "Main PCB (power and control)",
+        "Drain Pump (front and top load)",
+        "Wash Motor (semi and fully automatic)",
+        "Display PCB (touch and buttons)",
+        "Inverter PCB (direct-drive machines)",
+        "Spin Motor (top load and semi)",
+        "Lid Lock (top-load switch)",
+        "Door Lock (front-load interlocks)",
+        "Door Gasket (front-load bellow)",
+        "Heater (front-load element)",
+        "Water Level Sensor (pressure sensor)",
+        "Inlet Valve (single and double)",
+        "Drive Belt (all brand sizes)",
+        "Timer & Switch (wash and spin timers)",
+        "Pulsator & Shaft (top-load agitator)"
+      ]
+    },
+    {
+      "label": "Microwave",
+      "summary": "Magnetron, HV capacitor, diode, turntable motor and control board. Solo and convection.",
+      "brands": ["LG", "Samsung", "IFB", "Godrej", "Panasonic", "Whirlpool", "Bajaj", "Morphy Richards"],
+      "parts": [
+        "Magnetron (solo and convection)",
+        "HV Capacitor (all ratings)",
+        "HV Diode (standard fit)",
+        "Turntable Motor (synchronous)",
+        "Glass Plate (all diameters)",
+        "Door Switch (interlock sets)",
+        "Control Board (touch and dial)",
+        "HV Fuse (high-voltage fuse)",
+        "Turntable Coupler (drive coupler)",
+        "Thermal Cutout (safety cutoff)"
+      ]
+    },
+    {
+      "label": "Refrigerator",
+      "summary": "Compressor, PCB, R134a and R600a, plus single-door parts. Deep freezer parts on request. Single-door, double-door and frost-free.",
+      "brands": ["Haier", "LG", "Samsung", "Whirlpool", "Godrej", "Lloyd", "Voltas Beko", "Kelvinator"],
+      "parts": [
+        "Compressor (reciprocating and inverter, Embraco, Highly, GMCC)",
+        "PCB Board (main and inverter boards)",
+        "Door Gasket (all sizes, magnetic)",
+        "Gas & Filter Drier (R134a, R600a)",
+        "Thermostat (mechanical and digital)",
+        "Defrost Heater (frost-free)",
+        "Defrost Sensor (NTC sensor)",
+        "Bimetal (defrost thermostat)",
+        "Defrost Timer (frost-free models)",
+        "Relay & OLP (starter kits)",
+        "Fan Motor (evaporator and condenser)"
+      ]
+    },
+    {
+      "label": "Air Conditioner",
+      "summary": "Wholesale split and window AC repair parts: PCB, capacitor, contactor and gas. R32, R410A, copper pipe, insulation tape and flare nuts.",
+      "brands": ["Voltas", "LG", "Daikin", "Blue Star", "Samsung", "Hitachi", "Lloyd", "Carrier"],
+      "parts": [
+        "Outdoor PCB (inverter and fixed-speed)",
+        "Run Capacitor (single and dual)",
+        "Fan Motor (indoor and outdoor)",
+        "Refrigerant Gas (R32, R410A, R22)",
+        "Indoor PCB (display and main board)",
+        "Fan Capacitor (outdoor fan)",
+        "Room Sensor (indoor coil and room)",
+        "Remote (split AC)",
+        "Compressor (split and window)",
+        "Contactor (outdoor units)",
+        "Relay (outdoor and window)",
+        "Blower Wheel (cross-flow)",
+        "Copper Pipe (installation pipe)",
+        "Insulation Tape (AC pipe insulation)",
+        "Flare Nut (copper pipe fittings)"
+      ]
+    }
+  ]
+}
